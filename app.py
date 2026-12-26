@@ -32,7 +32,7 @@ if st.button("Vichar"):
             ans = res.json()["candidates"][0]["content"]["parts"][0]["text"]
             st.success(ans)
         else:
-            st.error("Chuk zali, parat prayatna kar!")
+            st.error(f"Error:{res.status_code} - {res.text[:5oo]}")
     elif not GEMINI_API_KEY:
         st.error("API Key set nahi! Streamlit Secrets madhe tak!")
     else:
