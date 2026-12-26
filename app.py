@@ -25,7 +25,7 @@ user_q = st.text_input("Tuza prashna lih:")
 
 if st.button("Vichar"):
     if user_q and GEMINI_API_KEY:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={GEMINI_API_KEY}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
         data = {"contents": [{"parts": [{"text": f"Tu Marathi shetkaryacha mitra aahes. Sop्या Marathit uttar de. Prashna: {user_q}"}]}]}
         res = requests.post(url, json=data)
         if res.status_code == 200:
